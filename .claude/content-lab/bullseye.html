@@ -1,0 +1,202 @@
+<title>NotableCo Audience Bullseye</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap">
+<style>
+/* Layout: centred bullseye as the thesis, then a ranked editorial list. Brand Board 2026 palette and type. */
+:root{
+  --cream:#FAF5EC;
+  --ground:#FAF5EC;
+  --ink:#2B1B3D;
+  --ink-deep:#21122F;
+  --muted:#675771;
+  --accent:#9A2A67;
+  --rose:#E8A0B1;
+  --pink:#FFD9E4;
+  --coral:#F8AE9B;
+  --rule:rgba(43,27,61,.16);
+  --card:#FFF9F2;
+  --stage-top:#E8A0B1;
+  --stage-mid:#9A2A67;
+  --stage-bot:#2B1B3D;
+  --on-top:#21122F;
+  --on-mid:#FAF5EC;
+  --on-bot:#FAF5EC;
+  --ring-fill:rgba(255,217,228,.42);
+  --ring-fill-2:rgba(255,217,228,.22);
+  --ring-fill-3:rgba(255,217,228,.11);
+  --display:'Cinzel',Georgia,'Times New Roman',serif;
+  --body:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --script:'Pinyon Script','Cormorant Garamond',cursive,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#21122F; --cream:#21122F; --ink:#F6EFE6; --ink-deep:#FAF5EC; --muted:#C3B2CE;
+  --accent:#F8AE9B; --rule:rgba(246,239,230,.2); --card:#2B1B3D;
+  --stage-top:#E8A0B1; --stage-mid:#F8AE9B; --stage-bot:#FFD9E4;
+  --on-top:#21122F; --on-mid:#21122F; --on-bot:#21122F;
+  --ring-fill:rgba(232,160,177,.18); --ring-fill-2:rgba(232,160,177,.1); --ring-fill-3:rgba(232,160,177,.05);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --ground:#21122F; --cream:#21122F; --ink:#F6EFE6; --ink-deep:#FAF5EC; --muted:#C3B2CE;
+  --accent:#F8AE9B; --rule:rgba(246,239,230,.2); --card:#2B1B3D;
+  --stage-top:#E8A0B1; --stage-mid:#F8AE9B; --stage-bot:#FFD9E4;
+  --on-top:#21122F; --on-mid:#21122F; --on-bot:#21122F;
+  --ring-fill:rgba(232,160,177,.18); --ring-fill-2:rgba(232,160,177,.1); --ring-fill-3:rgba(232,160,177,.05);
+  color-scheme:dark;
+}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:1.25rem;line-height:1.55;margin:0}
+.wrap{max-width:62rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:3rem 4rem}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;letter-spacing:.04em;text-transform:uppercase;text-wrap:balance;margin:.6rem 0 0}
+.script{font-family:var(--script);text-transform:none;letter-spacing:0;color:var(--accent);font-size:1.1em;font-weight:400}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,3vw,1.6rem);letter-spacing:.12em;text-transform:uppercase;text-wrap:balance;margin:0}
+.lede{color:var(--muted);font-style:italic;max-width:38ch;margin:1rem 0 0}
+section{margin-top:3.5rem}
+.sec-head{display:flex;flex-direction:column;gap:.5rem;border-top:1px solid var(--rule);padding-top:1.1rem;margin-bottom:1.6rem}
+.finding{background:var(--card);border-left:3px solid var(--accent);padding:1.4rem 1.5rem;display:flex;flex-direction:column;gap:1rem}
+.finding p{margin:0;max-width:60ch}
+.figs{display:flex;flex-wrap:wrap;gap:1.6rem}
+.fig{min-width:0;flex:1 1 11rem}
+.fig b{display:block;font-family:var(--display);font-size:clamp(1.3rem,4vw,1.9rem);font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.fig span{display:block;font-size:.95rem;color:var(--muted);line-height:1.35;margin-top:.2rem}
+.chart{display:block;width:100%;max-width:34rem;height:auto;margin:0 auto}
+.legend{display:flex;flex-wrap:wrap;gap:1.1rem;justify-content:center;margin-top:1.4rem;font-size:1rem}
+.legend span{display:inline-flex;align-items:center;gap:.5rem;color:var(--muted)}
+.dot{width:.85rem;height:.85rem;border-radius:50%;flex:none}
+.rings-key{text-align:center;color:var(--muted);font-size:1rem;margin-top:.5rem}
+.scroller{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:40rem;font-size:1.05rem}
+caption{text-align:left;color:var(--muted);font-size:.95rem;padding-bottom:.7rem}
+th{font-family:var(--display);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:600;padding:0 .7rem .6rem 0;border-bottom:1px solid var(--rule)}
+td{padding:.75rem .7rem .75rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,td.s{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{color:var(--muted)}
+td.s{font-family:var(--display);font-weight:600}
+td.t{font-weight:600;min-width:13rem}
+td.e{color:var(--muted);font-size:.98rem;min-width:18rem}
+.pill{display:inline-block;font-family:var(--display);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.3em .7em;border-radius:1em;white-space:nowrap}
+.p-top{background:var(--stage-top);color:var(--on-top)}
+.p-mid{background:var(--stage-mid);color:var(--on-mid)}
+.p-bot{background:var(--stage-bot);color:var(--on-bot)}
+ol,ul{max-width:62ch;padding-left:1.3rem}
+li{margin-bottom:.5rem}
+.limits{color:var(--muted);font-size:1.05rem}
+.limits a{color:var(--accent)}
+footer{margin-top:3.5rem;border-top:1px solid var(--rule);padding-top:1.1rem;color:var(--muted);font-size:.95rem}
+@media (max-width:30rem){body{font-size:1.15rem}}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">NotableCo Kits &middot; Audience Bullseye &middot; 1 December 2026</p>
+    <h1>Plans that still work <span class="script">when the day changes</span></h1>
+    <p class="lede">Nineteen content topics for neurodivergent mums in the US and UK, scored on measured demand and ranked by where they sit around her.</p>
+  </header>
+
+  <section>
+    <div class="sec-head"><h2>The finding</h2></div>
+    <div class="finding">
+      <p><strong>Discover on the everyday pain. Convert on Christmas.</strong> Measured by the same TikTok search on 1 December, mental-load content reaches thirteen times further than Christmas content and is saved a hundred times more often. US search says the same: <em>adhd christmas</em> draws 30 searches a month; <em>decision fatigue</em> draws 6,600.</p>
+      <div class="figs">
+        <div class="fig"><b>6,996,493</b><span>Views on the top mental&#8209;load video. 205,474 saves.</span></div>
+        <div class="fig"><b>546,980</b><span>Views on the top Christmas video. 1,698 saves.</span></div>
+        <div class="fig"><b>13&times;</b><span>The reach gap. Christmas is a buying window, not a discovery engine.</span></div>
+      </div>
+      <p>So December's reach should run on mental load, paralysis and burnout, and route that traffic to the Christmas Plan Pack. Pyjamas have four days left: the order&#8209;by date is 5 December.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>The bullseye</h2></div>
+    <svg class="chart" viewBox="0 0 560 560" role="img" aria-label="Bullseye chart placing nineteen content topics in three rings around the viewer, coloured by funnel stage. Rank one, decision fatigue, sits at the centre.">
+      <circle cx="280" cy="280" r="235" fill="var(--ring-fill-3)" stroke="var(--rule)" stroke-width="1"/>
+      <circle cx="280" cy="280" r="165" fill="var(--ring-fill-2)" stroke="var(--rule)" stroke-width="1"/>
+      <circle cx="280" cy="280" r="95" fill="var(--ring-fill)" stroke="var(--rule)" stroke-width="1"/>
+      <text x="280" y="62" text-anchor="middle" fill="var(--muted)" font-family="Cinzel,Georgia,serif" font-size="15" letter-spacing="2.4">RING 2</text>
+      <text x="280" y="132" text-anchor="middle" fill="var(--muted)" font-family="Cinzel,Georgia,serif" font-size="15" letter-spacing="2.4">RING 1</text>
+      <text x="280" y="196" text-anchor="middle" fill="var(--muted)" font-family="Cinzel,Georgia,serif" font-size="15" letter-spacing="2.4">CENTER</text>
+      <g font-family="Cinzel,Georgia,serif" font-size="15" font-weight="600" text-anchor="middle">
+        <g><circle cx="280" cy="280" r="17" fill="var(--stage-mid)"/><text x="280" y="286" fill="var(--on-mid)">1</text></g>
+        <g><circle cx="334" cy="258" r="14" fill="var(--stage-top)"/><text x="334" y="263" fill="var(--on-top)">2</text></g>
+        <g><circle cx="300" cy="218" r="14" fill="var(--stage-top)"/><text x="300" y="223" fill="var(--on-top)">3</text></g>
+        <g><circle cx="240" cy="232" r="14" fill="var(--stage-top)"/><text x="240" y="237" fill="var(--on-top)">4</text></g>
+        <g><circle cx="222" cy="288" r="14" fill="var(--stage-mid)"/><text x="222" y="293" fill="var(--on-mid)">5</text></g>
+        <g><circle cx="248" cy="336" r="14" fill="var(--stage-mid)"/><text x="248" y="341" fill="var(--on-mid)">8</text></g>
+        <g><circle cx="312" cy="330" r="14" fill="var(--stage-mid)"/><text x="312" y="335" fill="var(--on-mid)">9</text></g>
+        <g><circle cx="348" cy="300" r="14" fill="var(--stage-top)"/><text x="348" y="305" fill="var(--on-top)">10</text></g>
+        <g><circle cx="268" cy="208" r="14" fill="var(--stage-bot)"/><text x="268" y="213" fill="var(--on-bot)">11</text></g>
+        <g><circle cx="210" cy="258" r="14" fill="var(--stage-top)"/><text x="210" y="263" fill="var(--on-top)">12</text></g>
+        <g><circle cx="364" cy="180" r="14" fill="var(--stage-mid)"/><text x="364" y="185" fill="var(--on-mid)">6</text></g>
+        <g><circle cx="196" cy="180" r="14" fill="var(--stage-mid)"/><text x="196" y="185" fill="var(--on-mid)">7</text></g>
+        <g><circle cx="150" cy="291" r="14" fill="var(--stage-mid)"/><text x="150" y="296" fill="var(--on-mid)">13</text></g>
+        <g><circle cx="236" cy="402" r="14" fill="var(--stage-top)"/><text x="236" y="407" fill="var(--on-top)">14</text></g>
+        <g><circle cx="380" cy="364" r="14" fill="var(--stage-bot)"/><text x="380" y="369" fill="var(--on-bot)">17</text></g>
+        <g><circle cx="280" cy="90" r="14" fill="var(--stage-top)"/><text x="280" y="95" fill="var(--on-top)">15</text></g>
+        <g><circle cx="98" cy="212" r="14" fill="var(--stage-top)"/><text x="98" y="217" fill="var(--on-top)">16</text></g>
+        <g><circle cx="120" cy="392" r="14" fill="var(--stage-bot)"/><text x="120" y="397" fill="var(--on-bot)">18</text></g>
+        <g><circle cx="470" cy="316" r="14" fill="var(--stage-bot)"/><text x="470" y="321" fill="var(--on-bot)">19</text></g>
+      </g>
+    </svg>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--stage-top)"></i>Top of funnel &middot; discovery</span>
+      <span><i class="dot" style="background:var(--stage-mid)"></i>Middle &middot; consideration</span>
+      <span><i class="dot" style="background:var(--stage-bot)"></i>Bottom &middot; proof and conversion</span>
+    </div>
+    <p class="rings-key">Center is core to her. Ring 1 is adjacent. Ring 2 is broader interest. Numbers are rank.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Ranked topics</h2></div>
+    <div class="scroller">
+      <table>
+        <caption>Scored out of 15: demand, viewer fit, velocity, gap, repeatability &mdash; three points each.</caption>
+        <thead><tr><th>#</th><th>Topic</th><th>Score</th><th>Stage</th><th>Ring</th><th>Evidence</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td class="t">Decision fatigue: everything feels urgent</td><td class="s">15</td><td><span class="pill p-mid">Middle</span></td><td class="n">Center</td><td class="e">6,600 US searches a month, difficulty 17. The brand's ranked problem #1 and #7. No competitor pin owns it.</td></tr>
+          <tr><td class="n">2</td><td class="t">The mental load, defined</td><td class="s">14</td><td><span class="pill p-top">Top</span></td><td class="n">Center</td><td class="e">2,095,293 views: &ldquo;Going grocery shopping isn't the mental load. The mental load is the knowing, planning, anticipating, remembering.&rdquo;</td></tr>
+          <tr><td class="n">3</td><td class="t">Knows what to do, can't start</td><td class="s">14</td><td><span class="pill p-top">Top</span></td><td class="n">Center</td><td class="e">Task initiation draws 1,000 searches a month. The 6,996,493&#8209;view video is paralysis, burnout and feeling alone together.</td></tr>
+          <tr><td class="n">4</td><td class="t">Burnout, named three ways</td><td class="s">14</td><td><span class="pill p-top">Top</span></td><td class="n">Center</td><td class="e">Monthly US: autistic burnout symptoms 2,400; what is autistic burnout 1,900; mom burnout 1,000; recovery terms 720 and 590.</td></tr>
+          <tr><td class="n">5</td><td class="t">Brain dump</td><td class="s">13</td><td><span class="pill p-mid">Middle</span></td><td class="n">Center</td><td class="e">6,600 searches a month, but difficulty 41 and heavily covered. High volume, weak gap.</td></tr>
+          <tr><td class="n">6</td><td class="t">January reset and the crash after</td><td class="s">13</td><td><span class="pill p-mid">Middle</span></td><td class="n">Ring 1</td><td class="e">Christmas pain #15. The top Christmas video is Boxing Day, 546,980 views. Nobody pairs December rescue with January re&#8209;entry.</td></tr>
+          <tr><td class="n">7</td><td class="t">Delegation that isn't more work</td><td class="s">13</td><td><span class="pill p-mid">Middle</span></td><td class="n">Ring 1</td><td class="e">1,060,008 views: &ldquo;Moms don't need a nap, they need help with the invisible tasks.&rdquo; Brand problem #3 and a named objection.</td></tr>
+          <tr><td class="n">8</td><td class="t">Re-entry without shame</td><td class="s">12</td><td><span class="pill p-mid">Middle</span></td><td class="n">Center</td><td class="e">Brand problem #5 and the first objection. No measured volume &mdash; judgment, but it is the clearest differentiator she has.</td></tr>
+          <tr><td class="n">9</td><td class="t">Capacity-led planning, low-energy days</td><td class="s">12</td><td><span class="pill p-mid">Middle</span></td><td class="n">Center</td><td class="e">Competitor pins exist on Payhip and Etsy but are thin. Brand problem #4: capacity varies, most tools assume it doesn't.</td></tr>
+          <tr><td class="n">10</td><td class="t">&ldquo;I blamed myself for years&rdquo;</td><td class="s">12</td><td><span class="pill p-top">Top</span></td><td class="n">Center</td><td class="e">836,646 views and 13,893 saves on late recognition.</td></tr>
+          <tr><td class="n">11</td><td class="t">The invisible Christmas memory</td><td class="s">12</td><td><span class="pill p-bot">Bottom</span></td><td class="n">Center</td><td class="e">498,413 views: &ldquo;Who else's husband was just as surprised as the kids.&rdquo; Christmas pain #3. Seasonal, so repeatability scores low.</td></tr>
+          <tr><td class="n">12</td><td class="t">Overstimulation, explained to your child</td><td class="s">11</td><td><span class="pill p-top">Top</span></td><td class="n">Center</td><td class="e">Only 37,111 views, but 907 saves &mdash; a 2.4% save rate, the strongest ratio in the set after the 7M video. Small reach, high intent.</td></tr>
+          <tr><td class="n">13</td><td class="t">Autistic burnout versus depression</td><td class="s">11</td><td><span class="pill p-mid">Middle</span></td><td class="n">Ring 1</td><td class="e">1,070 searches a month combined at difficulty 13, the lowest found. Fit is partial: it leans on diagnosis language and needs careful framing.</td></tr>
+          <tr><td class="n">14</td><td class="t">It isn't urgent until it's an emergency</td><td class="s">11</td><td><span class="pill p-top">Top</span></td><td class="n">Ring 1</td><td class="e">Christmas pain #2. No direct keyword; scored on brand research and the time&#8209;blindness trait.</td></tr>
+          <tr><td class="n">15</td><td class="t">Overstimulated mum as identity</td><td class="s">10</td><td><span class="pill p-top">Top</span></td><td class="n">Ring 2</td><td class="e">&ldquo;Overstimulated mom club shirt&rdquo; draws 720 a month. That is merchandise intent, which points at the pyjamas, not the planners.</td></tr>
+          <tr><td class="n">16</td><td class="t">Boxing Day, putting Christmas away</td><td class="s">10</td><td><span class="pill p-top">Top</span></td><td class="n">Ring 2</td><td class="e">The single biggest Christmas result at 546,980 views. Real reach, thin intent.</td></tr>
+          <tr><td class="n">17</td><td class="t">Sensory-friendly Christmas Day</td><td class="s">10</td><td><span class="pill p-bot">Bottom</span></td><td class="n">Ring 1</td><td class="e">Christmas pain #9 and #11. Already a named page in the Plan Pack, so it converts, but it does not get found.</td></tr>
+          <tr><td class="n">18</td><td class="t">ADHD planner printable</td><td class="s">10</td><td><span class="pill p-bot">Bottom</span></td><td class="n">Ring 2</td><td class="e">Crowded: Etsy, Payhip, World of Printables and Honestly ADHD all rank. Compete here only with the free Whole Life Map.</td></tr>
+          <tr><td class="n">19</td><td class="t">Matching family pyjamas</td><td class="s">8</td><td><span class="pill p-bot">Bottom</span></td><td class="n">Ring 2</td><td class="e">Lifestyle, not neurodivergence. The order&#8209;by date is 5 December, so the window is four days.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>What to do first</h2></div>
+    <ol>
+      <li><strong>Own decision fatigue.</strong> It is the highest-volume, lowest-difficulty term found and nobody in the competitive set has claimed it. Build the blog page and the Pinterest set around it.</li>
+      <li><strong>Run December reach on topics 2, 3 and 4</strong>, then route every one of them to the Christmas Plan Pack. Do not lead with Christmas framing.</li>
+      <li><strong>Write January now.</strong> Topic 6 publishes 26 December, while the crash is live and nobody else is posting.</li>
+      <li><strong>Pyjamas stop after 5 December.</strong> Four days, lifestyle framing only, and never a delivery promise.</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Data limits</h2></div>
+    <ul class="limits">
+      <li>Ubersuggest stopped after four precise lookups on a daily report cap. Mental load, ADHD planner, Christmas overwhelm, sensory overload, executive dysfunction and ADHD burnout were requested and refused. A paid plan raises the limit: <a href="https://ubersuggest.com/en/pricing">ubersuggest.com/en/pricing</a>. The other volumes came from two suggestion pulls that completed before the cap.</li>
+      <li>TikTok figures are one keyword-search snapshot from 1 December, thirty results per query. They are not compared against each channel's own median, so these are reach numbers, not outlier ratios.</li>
+      <li>Pinterest returned pin presence only, with no save or impression counts. The competitive reading is qualitative.</li>
+      <li>No vidIQ or channel data was available, so the usual pass over eight to twelve channels was replaced with keyword and platform search.</li>
+      <li>Ranks 8, 14 and 17 rest on brand research and judgment rather than measured demand. Every other rank has at least one number behind it.</li>
+      <li>Three brand assumptions remain untested: that US buyers accept a UK-founded brand, that mental load beats productivity as a trigger, and that mums want motherhood-specific tools.</li>
+    </ul>
+  </section>
+
+  <footer>Sources: Ubersuggest US, 1 Dec 2026. TikTok and Pinterest search via Firecrawl, 1 Dec 2026. NotableCo Market Definition, Target Customer Problem Analysis and Christmas Rescue Pain Research, 21 Nov 2026. Topic titles are working labels, not customer copy &mdash; run them through the brand voice checker before they go anywhere near a pin.</footer>
+</div>
